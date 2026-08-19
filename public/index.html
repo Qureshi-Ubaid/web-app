@@ -1,0 +1,898 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FlexFit Gym Lake City | Premium Fitness Club, Lahore</title>
+<meta name="description" content="FlexFit Gym Lake City — Lahore's premium strength & conditioning gym. Imported machines, full free-weight & bar rig, premium lockers, certified coaches.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#000000;
+    --ink-2:#0a0a0a;
+    --steel:#0d0d0d;
+    --steel-line:#1a1a1a;
+    --chalk:#ffffff;
+    --chalk-dim:#d1d1d1;
+    --brass:#e53935;
+    --brass-bright:#ff6b6b;
+    --ember:#b71c1c;
+    --radius:2px;
+    --container:1180px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--chalk);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--brass);color:var(--ink);}
+  h1,h2,h3,h4{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:0.02em;line-height:1.05;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  img{max-width:100%;display:block;}
+  .container{max-width:var(--container);margin:0 auto;padding:0 28px;}
+  .mono{font-family:'Space Mono',monospace;}
+  .eyebrow{
+    font-family:'Space Mono',monospace;
+    font-size:0.72rem;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--brass);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:14px;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--brass);}
+  section{padding:110px 0;position:relative;}
+  .section-alt{background:var(--ink-2);}
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:15px 30px;
+    font-family:'Space Mono',monospace;
+    font-size:0.82rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    border:1px solid transparent;
+    border-radius:var(--radius);
+    cursor:pointer;
+    transition:all .25s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{background:var(--brass);color:var(--ink);font-weight:700;}
+  .btn-primary:hover{background:var(--brass-bright);transform:translateY(-2px);}
+  .btn-ghost{border-color:var(--steel-line);color:var(--chalk);}
+  .btn-ghost:hover{border-color:var(--brass);color:var(--brass);}
+
+  /* NAV */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:1000;
+    background:rgba(13,14,16,0);
+    border-bottom:1px solid transparent;
+    transition:background .3s ease, border-color .3s ease;
+  }
+  header.scrolled{background:rgba(13,14,16,0.92);backdrop-filter:blur(10px);border-color:var(--steel-line);}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:20px 28px;max-width:var(--container);margin:0 auto;}
+  .logo{font-family:'Oswald',sans-serif;font-weight:700;font-size:1.35rem;letter-spacing:0.06em;display:flex;align-items:center;gap:8px;}
+  .logo span{color:var(--brass);}
+  .nav-links{display:flex;gap:34px;align-items:center;}
+  .nav-links a{font-size:0.85rem;letter-spacing:0.04em;text-transform:uppercase;font-weight:500;color:var(--chalk-dim);transition:color .2s;}
+  .nav-links a:hover{color:var(--chalk);}
+  .nav-cta{display:flex;align-items:center;gap:18px;}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:6px;}
+  .burger span{width:24px;height:2px;background:var(--chalk);display:block;transition:all .25s;}
+
+  /* HERO */
+  .hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding-top:120px;
+    position:relative;
+    background:
+      radial-gradient(ellipse at 75% 20%, rgba(200,155,60,0.10), transparent 55%),
+      linear-gradient(180deg, var(--ink) 0%, var(--ink) 100%);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background-image:
+      linear-gradient(var(--steel-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--steel-line) 1px, transparent 1px);
+    background-size:64px 64px;
+    opacity:0.12;
+    mask-image:linear-gradient(180deg, black, transparent 75%);
+    pointer-events:none;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:50px;align-items:center;position:relative;z-index:2;}
+  .hero-tag{font-family:'Space Mono',monospace;font-size:0.78rem;letter-spacing:0.18em;color:var(--brass);text-transform:uppercase;margin-bottom:22px;display:flex;align-items:center;gap:10px;}
+  .hero-tag::before{content:"●";font-size:0.6rem;}
+  .hero h1{font-size:clamp(2.6rem,5.6vw,4.6rem);font-weight:700;color:var(--chalk);}
+  .hero h1 em{font-style:normal;color:var(--brass);}
+  .hero p.lead{margin-top:22px;font-size:1.08rem;color:var(--chalk-dim);max-width:520px;}
+  .hero-actions{display:flex;gap:16px;margin-top:36px;flex-wrap:wrap;}
+  .hero-media{position:relative;}
+  .hero-media img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--radius);filter:grayscale(15%) contrast(1.05);}
+  .hero-media-frame{position:absolute;inset:16px;border:1px solid rgba(200,155,60,0.4);pointer-events:none;}
+  .hero-badge{
+    position:absolute;bottom:-24px;left:-24px;
+    background:var(--ink);border:1px solid var(--steel-line);
+    padding:20px 22px;border-radius:var(--radius);
+    display:flex;flex-direction:column;gap:2px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.4);
+  }
+  .hero-badge .num{font-family:'Oswald',sans-serif;font-size:2rem;font-weight:700;color:var(--brass);}
+  .hero-badge .label{font-size:0.72rem;color:var(--chalk-dim);text-transform:uppercase;letter-spacing:0.08em;}
+
+  /* SIGNATURE: LOADED BAR STAT STRIP */
+  .bar-strip{padding:100px 0 70px;position:relative;}
+  .bar-strip .container{position:relative;}
+  .bar-strip .strip-label{text-align:center;margin-bottom:64px;}
+  .barbell{
+    position:relative;
+    height:14px;
+    background:linear-gradient(90deg, transparent, var(--steel-line) 6%, var(--steel-line) 94%, transparent);
+    border-radius:8px;
+    margin:0 60px;
+  }
+  .barbell .sleeve{
+    position:absolute;top:50%;transform:translateY(-50%);
+    width:1px;height:1px;
+  }
+  .bar-stat{
+    position:absolute;top:50%;
+    transform:translate(-50%,-50%) scale(0.4);
+    opacity:0;
+    transition:transform .7s cubic-bezier(.2,.9,.25,1), opacity .7s ease;
+    display:flex;flex-direction:column;align-items:center;
+    width:150px;
+  }
+  .bar-stat.plate-in{opacity:1;transform:translate(-50%,-50%) scale(1);}
+  .bar-stat .plate{
+    width:88px;height:88px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #2c2f34, #17181b 70%);
+    border:5px solid var(--brass);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.5), inset 0 0 0 2px rgba(0,0,0,0.4);
+    margin-bottom:14px;
+  }
+  .bar-stat .plate .count{font-family:'Oswald',sans-serif;font-weight:700;font-size:1.5rem;color:var(--chalk);}
+  .bar-stat .stat-label{font-family:'Space Mono',monospace;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--chalk-dim);text-align:center;}
+  .bar-stat:nth-child(1){left:12%;}
+  .bar-stat:nth-child(2){left:37%;}
+  .bar-stat:nth-child(3){left:63%;}
+  .bar-stat:nth-child(4){left:88%;}
+  .bar-collar{position:absolute;top:50%;transform:translateY(-50%);width:16px;height:34px;background:var(--steel-line);border-radius:3px;}
+  .bar-collar.left{left:2%;}
+  .bar-collar.right{right:2%;}
+
+  /* SECTION HEAD */
+  .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:56px;flex-wrap:wrap;}
+  .section-head h2{font-size:clamp(1.9rem,3.4vw,2.7rem);color:var(--chalk);max-width:640px;}
+  .section-head p{color:var(--chalk-dim);max-width:400px;font-size:0.98rem;}
+
+  /* FEATURE / FACILITIES GRID */
+  .facilities-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .facility-card{
+    background:var(--steel);border:1px solid var(--steel-line);border-radius:var(--radius);
+    overflow:hidden;transition:transform .3s ease, border-color .3s ease;
+  }
+  .facility-card:hover{transform:translateY(-6px);border-color:var(--brass);}
+  .facility-card .img-wrap{height:190px;overflow:hidden;position:relative;}
+  .facility-card .img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;filter:grayscale(20%);}
+  .facility-card:hover .img-wrap img{transform:scale(1.08);}
+  .facility-card .tag{
+    position:absolute;top:12px;left:12px;background:rgba(13,14,16,0.85);
+    color:var(--brass);font-family:'Space Mono',monospace;font-size:0.65rem;
+    letter-spacing:0.08em;text-transform:uppercase;padding:5px 10px;border-radius:2px;
+  }
+  .facility-card .body{padding:22px;}
+  .facility-card h3{font-size:1.15rem;margin-bottom:10px;color:var(--chalk);}
+  .facility-card p{font-size:0.9rem;color:var(--chalk-dim);}
+
+  /* PROGRAMS STRIP */
+  .programs-list{border-top:1px solid var(--steel-line);}
+  .program-row{
+    display:grid;grid-template-columns:220px 1fr 160px;align-items:center;gap:26px;
+    padding:26px 4px;border-bottom:1px solid var(--steel-line);
+    transition:background .2s ease;
+  }
+  .program-row:hover{background:var(--steel);}
+  .program-row h4{font-size:1.2rem;color:var(--chalk);}
+  .program-row p{color:var(--chalk-dim);font-size:0.9rem;}
+  .program-row .meta{font-family:'Space Mono',monospace;font-size:0.75rem;color:var(--brass);text-align:right;letter-spacing:0.06em;}
+
+  /* TRAINERS */
+  .trainers-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  .trainer-card{position:relative;border-radius:var(--radius);overflow:hidden;background:var(--steel);border:1px solid var(--steel-line);}
+  .trainer-card .img-wrap{height:280px;overflow:hidden;}
+  .trainer-card img{width:100%;height:100%;object-fit:cover;filter:grayscale(35%);transition:filter .3s ease;}
+  .trainer-card:hover img{filter:grayscale(0%);}
+  .trainer-card .info{padding:18px 20px 22px;}
+  .trainer-card h4{font-size:1.05rem;color:var(--chalk);}
+  .trainer-card .role{font-family:'Space Mono',monospace;font-size:0.72rem;color:var(--brass);text-transform:uppercase;letter-spacing:0.06em;margin-top:4px;}
+
+  /* PRICING */
+  .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .pricing-grid-2{grid-template-columns:repeat(2,1fr);max-width:760px;margin:0 auto;}
+  .price-card{
+    background:var(--steel);border:1px solid var(--steel-line);border-radius:var(--radius);
+    padding:38px 30px;display:flex;flex-direction:column;position:relative;
+  }
+  .price-card.popular{border-color:var(--brass);background:linear-gradient(180deg, rgba(200,155,60,0.08), var(--steel) 30%);}
+  .price-card .pill{
+    position:absolute;top:-13px;left:30px;background:var(--brass);color:var(--ink);
+    font-family:'Space Mono',monospace;font-size:0.68rem;letter-spacing:0.08em;text-transform:uppercase;
+    padding:5px 12px;border-radius:20px;font-weight:700;
+  }
+  .price-card h3{font-size:1.3rem;color:var(--chalk);margin-bottom:6px;}
+  .price-card .price{font-family:'Oswald',sans-serif;font-size:2.6rem;font-weight:700;color:var(--brass);margin:14px 0 4px;}
+  .price-card .price span{font-family:'Inter',sans-serif;font-size:0.95rem;color:var(--chalk-dim);font-weight:400;}
+  .price-card .desc{color:var(--chalk-dim);font-size:0.88rem;margin-bottom:24px;}
+  .price-card ul{display:flex;flex-direction:column;gap:12px;margin-bottom:30px;flex:1;}
+  .price-card li{display:flex;align-items:flex-start;gap:10px;font-size:0.9rem;color:var(--chalk);}
+  .price-card li::before{content:"—";color:var(--brass);flex-shrink:0;}
+  .price-card .btn{justify-content:center;width:100%;}
+
+  /* GALLERY */
+  .filter-tabs{display:flex;gap:10px;margin-bottom:34px;flex-wrap:wrap;}
+  .filter-tab{
+    padding:10px 18px;border:1px solid var(--steel-line);border-radius:20px;
+    font-family:'Space Mono',monospace;font-size:0.75rem;letter-spacing:0.06em;text-transform:uppercase;
+    cursor:pointer;color:var(--chalk-dim);background:transparent;transition:all .2s;
+  }
+  .filter-tab.active,.filter-tab:hover{border-color:var(--brass);color:var(--brass);}
+  .gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:150px;gap:14px;}
+  .gallery-item{position:relative;overflow:hidden;border-radius:var(--radius);cursor:pointer;transition:opacity .3s ease, transform .3s ease;}
+  .gallery-item.hidden{display:none;}
+  .gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;filter:grayscale(15%);}
+  .gallery-item:hover img{transform:scale(1.1);}
+  .gallery-item.wide{grid-column:span 2;}
+  .gallery-item.tall{grid-row:span 2;}
+  .gallery-item .label{
+    position:absolute;bottom:0;left:0;right:0;padding:14px;
+    background:linear-gradient(0deg, rgba(0,0,0,0.75), transparent);
+    font-family:'Space Mono',monospace;font-size:0.72rem;color:var(--chalk);letter-spacing:0.04em;text-transform:uppercase;
+    opacity:0;transition:opacity .3s ease;
+  }
+  .gallery-item:hover .label{opacity:1;}
+
+  /* TESTIMONIALS */
+  .testi-wrap{max-width:760px;margin:0 auto;text-align:center;position:relative;}
+  .testi-rating{color:var(--brass);font-family:'Space Mono',monospace;font-size:0.9rem;margin-bottom:26px;letter-spacing:0.1em;}
+  .testi-slide{display:none;}
+  .testi-slide.active{display:block;animation:fadeUp .5s ease;}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+  .testi-slide p{font-size:1.35rem;font-family:'Oswald',sans-serif;font-weight:400;text-transform:none;letter-spacing:0;color:var(--chalk);line-height:1.4;}
+  .testi-author{margin-top:26px;display:flex;align-items:center;justify-content:center;gap:12px;}
+  .testi-avatar{width:42px;height:42px;border-radius:50%;background:var(--brass);color:var(--ink);display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-weight:700;font-size:0.85rem;}
+  .testi-name{font-size:0.9rem;color:var(--chalk);}
+  .testi-since{font-size:0.78rem;color:var(--chalk-dim);}
+  .testi-nav{display:flex;justify-content:center;gap:10px;margin-top:34px;}
+  .testi-dot{width:8px;height:8px;border-radius:50%;background:var(--steel-line);cursor:pointer;transition:background .2s;}
+  .testi-dot.active{background:var(--brass);}
+
+  /* CONTACT */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;}
+  .contact-info h2{font-size:2.2rem;color:var(--chalk);margin-bottom:16px;}
+  .contact-info > p{color:var(--chalk-dim);margin-bottom:34px;max-width:440px;}
+  .info-row{display:flex;gap:16px;padding:18px 0;border-top:1px solid var(--steel-line);}
+  .info-row:last-of-type{border-bottom:1px solid var(--steel-line);}
+  .info-row .ic{color:var(--brass);font-family:'Space Mono',monospace;font-size:0.8rem;padding-top:2px;}
+  .info-row h4{font-size:0.95rem;color:var(--chalk);margin-bottom:3px;}
+  .info-row p{font-size:0.88rem;color:var(--chalk-dim);}
+  .map-embed{margin-top:26px;border:1px solid var(--steel-line);border-radius:var(--radius);overflow:hidden;height:220px;}
+  .map-embed iframe{width:100%;height:100%;border:0;filter:grayscale(60%) invert(92%) contrast(83%);}
+
+  .form-card{background:var(--steel);border:1px solid var(--steel-line);border-radius:var(--radius);padding:36px;}
+  .form-row{margin-bottom:20px;}
+  .form-row label{display:block;font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--chalk-dim);margin-bottom:8px;}
+  .form-row input,.form-row select,.form-row textarea{
+    width:100%;background:var(--ink);border:1px solid var(--steel-line);border-radius:var(--radius);
+    padding:13px 14px;color:var(--chalk);font-family:'Inter',sans-serif;font-size:0.92rem;
+  }
+  .form-row input:focus,.form-row select:focus,.form-row textarea:focus{outline:none;border-color:var(--brass);}
+  .form-two{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .form-note{font-size:0.78rem;color:var(--chalk-dim);margin-top:14px;text-align:center;}
+  .form-success{display:none;text-align:center;padding:30px 0;}
+  .form-success.show{display:block;}
+  .form-success .check{font-size:2.4rem;color:var(--brass);margin-bottom:12px;}
+
+  /* CTA BAND */
+  .cta-band{
+    text-align:center;padding:100px 0;
+    background:linear-gradient(180deg, var(--ink-2), var(--ink));
+    border-top:1px solid var(--steel-line);border-bottom:1px solid var(--steel-line);
+  }
+  .cta-band h2{font-size:clamp(2rem,4.4vw,3.4rem);max-width:760px;margin:0 auto 30px;color:var(--chalk);}
+
+  /* FOOTER */
+  footer{padding:70px 0 30px;background:var(--ink);}
+  .footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;padding-bottom:50px;border-bottom:1px solid var(--steel-line);}
+  .footer-brand p{color:var(--chalk-dim);font-size:0.9rem;margin-top:14px;max-width:280px;}
+  .footer-col h5{font-family:'Space Mono',monospace;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--brass);margin-bottom:18px;}
+  .footer-col ul{display:flex;flex-direction:column;gap:11px;}
+  .footer-col a{color:var(--chalk-dim);font-size:0.88rem;transition:color .2s;}
+  .footer-col a:hover{color:var(--chalk);}
+  .footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:26px;flex-wrap:wrap;gap:10px;}
+  .footer-bottom p{font-size:0.78rem;color:var(--chalk-dim);}
+
+  /* WHATSAPP FAB */
+  .fab{
+    position:fixed;bottom:26px;right:26px;z-index:900;
+    width:56px;height:56px;border-radius:50%;background:var(--brass);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.5);cursor:pointer;transition:transform .2s;
+  }
+  .fab:hover{transform:scale(1.08);}
+  .fab svg{width:26px;height:26px;fill:var(--ink);}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-media{order:-1;max-width:420px;margin:0 auto;}
+    .facilities-grid,.trainers-grid,.pricing-grid{grid-template-columns:repeat(2,1fr);}
+    .gallery-grid{grid-template-columns:repeat(2,1fr);}
+    .contact-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .bar-stat{width:110px;}
+    .bar-stat .plate{width:64px;height:64px;}
+  }
+  @media (max-width:680px){
+    .nav-links,.nav-cta .btn-ghost{display:none;}
+    .burger{display:flex;}
+    section{padding:76px 0;}
+    .facilities-grid,.trainers-grid,.pricing-grid,.gallery-grid{grid-template-columns:1fr;}
+    .gallery-item.wide{grid-column:span 1;}
+    .program-row{grid-template-columns:1fr;gap:8px;}
+    .program-row .meta{text-align:left;}
+    .footer-grid{grid-template-columns:1fr;}
+    .form-two{grid-template-columns:1fr;}
+    .barbell{margin:0 10px;}
+    .bar-stat{width:78px;}
+    .bar-stat .plate{width:50px;height:50px;border-width:3px;}
+    .bar-stat .plate .count{font-size:1rem;}
+    .bar-stat .stat-label{font-size:0.56rem;}
+    .bar-strip{padding:70px 0 110px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="nav-inner">
+    <a href="#home" class="logo">FLEXFIT<span>.</span></a>
+    <nav class="nav-links">
+      <a href="#facilities">Facilities</a>
+      <a href="#programs">Programs</a>
+      <a href="#trainers">Trainers</a>
+      <a href="#pricing">Membership</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#pricing" class="btn btn-ghost">See Plans</a>
+      <a href="#contact" class="btn btn-primary">Book Free Trial</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- MOBILE MENU -->
+<div id="mobileMenu" style="position:fixed;inset:0;background:var(--ink);z-index:999;display:none;flex-direction:column;align-items:center;justify-content:center;gap:28px;">
+  <a href="#facilities" class="mm-link">Facilities</a>
+  <a href="#programs" class="mm-link">Programs</a>
+  <a href="#trainers" class="mm-link">Trainers</a>
+  <a href="#pricing" class="mm-link">Membership</a>
+  <a href="#gallery" class="mm-link">Gallery</a>
+  <a href="#contact" class="mm-link">Contact</a>
+  <a href="#contact" class="btn btn-primary" style="margin-top:10px;">Book Free Trial</a>
+</div>
+<style>.mm-link{font-family:'Oswald',sans-serif;font-size:1.6rem;text-transform:uppercase;color:var(--chalk);}</style>
+
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <div class="hero-tag">Lake City's Iron Standard</div>
+      <h1>Train where the <em>equipment</em><br>never lets you down.</h1>
+      <p class="lead">FlexFit is built around three things most gyms fake: genuinely imported machines, a full free-weight & bar rig, and locker rooms you'd actually want to use. No crowding, no rust, no excuses.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Book A Free Trial</a>
+        <a href="#facilities" class="btn btn-ghost">Walk The Floor ↓</a>
+      </div>
+    </div>
+    <div class="hero-media">
+      <div class="hero-media-frame"></div>
+      <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1000&auto=format&fit=crop" alt="Strength training floor at FlexFit">
+      <div class="hero-badge">
+        <span class="num">40+</span>
+        <span class="label">Imported Machines</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bar-strip">
+  <div class="container">
+    <div class="strip-label reveal">
+      <div class="eyebrow" style="justify-content:center;">The Numbers On The Bar</div>
+      <h2 style="font-size:1.6rem;color:var(--chalk);">Every plate is a reason members stay.</h2>
+    </div>
+    <div class="barbell" id="barbell">
+      <div class="bar-collar left"></div>
+      <div class="bar-collar right"></div>
+      <div class="bar-stat" data-target="850" data-suffix="+">
+        <div class="plate"><span class="count">0</span></div>
+        <div class="stat-label">Active Members</div>
+      </div>
+      <div class="bar-stat" data-target="40" data-suffix="+">
+        <div class="plate"><span class="count">0</span></div>
+        <div class="stat-label">Imported Machines</div>
+      </div>
+      <div class="bar-stat" data-target="18" data-suffix="">
+        <div class="plate"><span class="count">0</span></div>
+        <div class="stat-label">Certified Coaches</div>
+      </div>
+      <div class="bar-stat" data-target="4.8" data-suffix="" data-decimal="1">
+        <div class="plate"><span class="count">0</span></div>
+        <div class="stat-label">Google Rating</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="facilities">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">The Floor</div>
+        <h2>Six zones. Zero shortcuts.</h2>
+      </div>
+      <p>Every zone at FlexFit is built and maintained to a single standard — the one we'd want to train in ourselves.</p>
+    </div>
+    <div class="facilities-grid">
+      <div class="facility-card reveal">
+        <div class="img-wrap"><span class="tag">Machines</span><img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?q=80&w=800&auto=format&fit=crop" alt="Imported gym machines"></div>
+        <div class="body"><h3>Imported Machine Line</h3><p>Plate-loaded and selectorised machines imported and calibrated to international spec — serviced weekly, never left to gather dust.</p></div>
+      </div>
+      <div class="facility-card reveal">
+        <div class="img-wrap"><span class="tag">Bar & Plates</span><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=800&auto=format&fit=crop" alt="Free weight and barbell rig"></div>
+        <div class="body"><h3>Free-Weight & Bar Rig</h3><p>Olympic bars, bumper and iron plates, power racks and platforms — a dedicated rig for anyone serious about the big lifts.</p></div>
+      </div>
+      <div class="facility-card reveal">
+        <div class="img-wrap"><span class="tag">Lockers</span><img src="https://images.unsplash.com/photo-1600965962102-9d260a71890d?q=80&w=800&auto=format&fit=crop" alt="Premium locker room"></div>
+        <div class="body"><h3>Premium Locker Rooms</h3><p>Digital-lock lockers, hot showers and a fresh-towel service — a locker room that matches the floor outside it.</p></div>
+      </div>
+      <div class="facility-card reveal">
+        <div class="img-wrap"><span class="tag">Cardio</span><img src="https://images.unsplash.com/photo-1591291621164-2c6367723315?q=80&w=800&auto=format&fit=crop" alt="Cardio zone"></div>
+        <div class="body"><h3>Cardio & Conditioning</h3><p>Treadmills, bikes, rowers and a turf sled lane for engine work, intervals and conditioning finishers.</p></div>
+      </div>
+      <div class="facility-card reveal">
+        <div class="img-wrap"><span class="tag">Recovery</span><img src="https://images.unsplash.com/photo-1519744792095-2f2205e87b6f?q=80&w=800&auto=format&fit=crop" alt="Recovery zone"></div>
+        <div class="body"><h3>Recovery Zone</h3><p>Foam rolling, stretch benches and percussion therapy so the work you put in actually gets absorbed.</p></div>
+      </div>
+      <div class="facility-card reveal">
+        <div class="img-wrap"><span class="tag">Studio</span><img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=1000&auto=format&fit=crop" alt="Group training studio"></div>
+        <div class="body"><h3>Group Training Studio</h3><p>A mirrored, sprung-floor studio for HIIT, mobility and coached group sessions throughout the day.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt" id="programs">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Programs</div>
+        <h2>Pick a lane, or run all four.</h2>
+      </div>
+      <p>Coached programs run daily — join the ones that match where you're at.</p>
+    </div>
+    <div class="programs-list reveal">
+      <div class="program-row">
+        <h4>Strength & Power</h4>
+        <p>Barbell-focused programming built around the squat, bench, deadlift and press.</p>
+        <div class="meta">Mon · Wed · Fri — 6AM / 7PM</div>
+      </div>
+      <div class="program-row">
+        <h4>HIIT Conditioning</h4>
+        <p>High-output interval circuits on the cardio and turf lane to build engine and burn fat.</p>
+        <div class="meta">Tue · Thu · Sat — 6:30AM / 8PM</div>
+      </div>
+      <div class="program-row">
+        <h4>Functional & Mobility</h4>
+        <p>Movement quality, joint prep and mobility work coached for longevity, not just aesthetics.</p>
+        <div class="meta">Daily — 5:30PM</div>
+      </div>
+      <div class="program-row">
+        <h4>1-on-1 Personal Training</h4>
+        <p>Fully individualised programming and in-session coaching from a certified trainer.</p>
+        <div class="meta">By appointment</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="trainers">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">The Coaches</div>
+        <h2>Certified. Present on the floor.</h2>
+      </div>
+      <p>Every coach at FlexFit is internationally certified and on the floor — not behind a desk.</p>
+    </div>
+    <div class="trainers-grid">
+      <div class="trainer-card reveal">
+        <div class="img-wrap"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=600&auto=format&fit=crop" alt="Trainer"></div>
+        <div class="info"><h4>Hassan Raza</h4><div class="role">Strength & Powerlifting</div></div>
+      </div>
+      <div class="trainer-card reveal">
+        <div class="img-wrap"><img src="https://images.unsplash.com/photo-1548690312-e3b507d8c110?q=80&w=600&auto=format&fit=crop" alt="Trainer"></div>
+        <div class="info"><h4>Ayesha Farooq</h4><div class="role">HIIT & Conditioning</div></div>
+      </div>
+      <div class="trainer-card reveal">
+        <div class="img-wrap"><img src="https://images.unsplash.com/photo-1583468982228-19f19164aee2?q=80&w=600&auto=format&fit=crop" alt="Trainer"></div>
+        <div class="info"><h4>Bilal Ahmed</h4><div class="role">Functional Training</div></div>
+      </div>
+      <div class="trainer-card reveal">
+        <div class="img-wrap"><img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?q=80&w=600&auto=format&fit=crop" alt="Trainer"></div>
+        <div class="info"><h4>Sara Malik</h4><div class="role">Nutrition & Recomposition</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt" id="pricing">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Membership</div>
+        <h2>Transparent pricing. No hidden fees.</h2>
+      </div>
+      <p>Every plan includes full access to the machine line, bar rig and locker rooms.</p>
+    </div>
+    <div class="pricing-grid pricing-grid-2">
+      <div class="price-card reveal">
+        <h3>Individual</h3>
+        <div class="price">Rs6,000<span>/mo</span></div>
+        <p class="desc">Full solo access to the entire floor, every day of the week.</p>
+        <ul>
+          <li>Full gym floor access</li>
+          <li>Imported machines & bar rig</li>
+          <li>Standard locker access</li>
+          <li>1 free trainer assessment</li>
+          <li>All group programs included</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost">Get Started</a>
+      </div>
+      <div class="price-card popular reveal">
+        <span class="pill">Best For Two</span>
+        <h3>Couple</h3>
+        <div class="price">Rs10,000<span>/mo</span></div>
+        <p class="desc">Train together — two memberships, one shared plan, better value.</p>
+        <ul>
+          <li>Full gym floor access for 2</li>
+          <li>Imported machines & bar rig</li>
+          <li>Two premium lockers</li>
+          <li>2 free trainer assessments</li>
+          <li>All group programs included</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary">Get Started</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Inside FlexFit</div>
+        <h2>Take a look around the floor.</h2>
+      </div>
+    </div>
+    <div class="filter-tabs reveal">
+      <button class="filter-tab active" data-filter="all">All</button>
+      <button class="filter-tab" data-filter="machines">Machines</button>
+      <button class="filter-tab" data-filter="bar">Bar & Plates</button>
+      <button class="filter-tab" data-filter="lockers">Lockers</button>
+      <button class="filter-tab" data-filter="cardio">Cardio</button>
+    </div>
+    <div class="gallery-grid reveal" id="galleryGrid">
+      <div class="gallery-item wide tall" data-cat="machines"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1000&auto=format&fit=crop" alt="Machine line"><div class="label">Machine Line</div></div>
+      <div class="gallery-item" data-cat="bar"><img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?q=80&w=800&auto=format&fit=crop" alt="Free weights"><div class="label">Free Weights</div></div>
+      <div class="gallery-item" data-cat="cardio"><img src="https://images.unsplash.com/photo-1591291621164-2c6367723315?q=80&w=800&auto=format&fit=crop" alt="Cardio zone"><div class="label">Cardio Zone</div></div>
+      <div class="gallery-item tall" data-cat="bar"><img src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?q=80&w=800&auto=format&fit=crop" alt="Bar rig"><div class="label">Bar Rig</div></div>
+      <div class="gallery-item" data-cat="lockers"><img src="https://images.unsplash.com/photo-1600965962102-9d260a71890d?q=80&w=800&auto=format&fit=crop" alt="Lockers"><div class="label">Locker Room</div></div>
+      <div class="gallery-item wide" data-cat="machines"><img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?q=80&w=1000&auto=format&fit=crop" alt="Machines"><div class="label">Selectorised Machines</div></div>
+      <div class="gallery-item" data-cat="machines"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=800&auto=format&fit=crop" alt="Coaching"><div class="label">Personal Coaching</div></div>
+      <div class="gallery-item" data-cat="lockers"><img src="https://images.unsplash.com/photo-1519744792095-2f2205e87b6f?q=80&w=800&auto=format&fit=crop" alt="Recovery"><div class="label">Recovery Zone</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt" id="testimonials">
+  <div class="container">
+    <div class="testi-wrap reveal">
+      <div class="eyebrow" style="justify-content:center;">Member Stories</div>
+      <div class="testi-rating">★★★★★ 4.8 · 210+ Reviews</div>
+      <div class="testi-slide active">
+        <p>"Best gym I've trained at in Lahore. The machines are genuinely imported, not just relabelled — and the coaches actually track your numbers."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">AH</div>
+          <div><div class="testi-name">Ahmed Hassan</div><div class="testi-since">Member since 2023</div></div>
+        </div>
+      </div>
+      <div class="testi-slide">
+        <p>"Never overcrowded, the locker rooms are spotless, and someone always corrects your form before you get hurt. Worth every rupee."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">SM</div>
+          <div><div class="testi-name">Sara Malik</div><div class="testi-since">Member since 2024</div></div>
+        </div>
+      </div>
+      <div class="testi-slide">
+        <p>"Switched here from another club and the bar rig alone is worth it — real Olympic bars, real plates, no waiting an hour for a squat rack."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">BK</div>
+          <div><div class="testi-name">Bilal Khan</div><div class="testi-since">Member since 2024</div></div>
+        </div>
+      </div>
+      <div class="testi-nav">
+        <span class="testi-dot active" data-i="0"></span>
+        <span class="testi-dot" data-i="1"></span>
+        <span class="testi-dot" data-i="2"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-band">
+  <div class="container">
+    <div class="eyebrow" style="justify-content:center;">Ready When You Are</div>
+    <h2>Your first session on the floor is free.<br>No card, no pressure.</h2>
+    <a href="#contact" class="btn btn-primary">Book Your Free Trial</a>
+  </div>
+</div>
+
+<section id="contact">
+  <div class="container contact-grid">
+    <div class="contact-info reveal">
+      <div class="eyebrow">Get In Touch</div>
+      <h2>Visit us in Lahore.</h2>
+      <p>Walk in for a free tour of the floor, or send us your details and a coach will call you back within the hour.</p>
+      <div class="info-row">
+        <div class="ic">TEL</div>
+        <div><h4>Call or WhatsApp</h4><p>+92 300 1234567</p></div>
+      </div>
+      <div class="info-row">
+        <div class="ic">LOC</div>
+        <div><h4>Location</h4><p>Lake City, Lahore, Pakistan</p></div>
+      </div>
+      <div class="info-row">
+        <div class="ic">HRS</div>
+        <div><h4>Open Hours</h4><p>Mon – Sat · 5:00 AM – 12:00 AM<br>Sunday · Closed</p></div>
+      </div>
+      <div class="map-embed">
+        <iframe src="https://www.google.com/maps?q=Lake%20City%2C%20Lahore%2C%20Pakistan&output=embed" loading="lazy"></iframe>
+      </div>
+    </div>
+    <div class="form-card reveal">
+      <form id="contactForm">
+        <div class="form-row">
+          <label for="fname">Full Name</label>
+          <input type="text" id="fname" required placeholder="Your name">
+        </div>
+        <div class="form-two">
+          <div class="form-row">
+            <label for="fphone">Phone</label>
+            <input type="tel" id="fphone" required placeholder="03XX XXXXXXX">
+          </div>
+          <div class="form-row">
+            <label for="fplan">Interested Plan</label>
+            <select id="fplan">
+              <option>Basic</option>
+              <option selected>Standard</option>
+              <option>Premium</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="fmsg">Message (optional)</label>
+          <textarea id="fmsg" rows="3" placeholder="Tell us your goals..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Request Callback</button>
+        <p class="form-note">We'll respond within one hour, every day, 5AM–12AM.</p>
+      </form>
+      <div class="form-success" id="formSuccess">
+        <div class="check">✓</div>
+        <h3 style="color:var(--chalk);font-size:1.2rem;">Request received</h3>
+        <p style="color:var(--chalk-dim);margin-top:8px;font-size:0.9rem;">A coach will call you back shortly. See you on the floor.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">FLEXFIT<span>.</span></div>
+        <p>Lake City, Lahore's premium strength & conditioning club. Imported machines, real coaching, zero compromise.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="#facilities">Facilities</a></li>
+          <li><a href="#programs">Programs</a></li>
+          <li><a href="#trainers">Trainers</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Membership</h5>
+        <ul>
+          <li><a href="#pricing">Individual Plan</a></li>
+          <li><a href="#pricing">Couple Plan</a></li>
+          <li><a href="#contact">Free Trial</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="tel:+923001234567">+92 300 1234567</a></li>
+          <li><a href="#contact">Lake City, Lahore</a></li>
+          <li><a href="#contact">Mon–Sat, 5AM–12AM · Sun Closed</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 FlexFit Gym Lake City. All rights reserved.</p>
+      <p>Built for people who don't quit.</p>
+    </div>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/923001234567" target="_blank" aria-label="WhatsApp us">
+  <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.2h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.86 9.86 0 0 0 12.04 2zm5.8 14.09c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.11.11-1.79-.11-.41-.13-.94-.3-1.62-.6-2.85-1.23-4.71-4.1-4.85-4.29-.14-.19-1.16-1.54-1.16-2.94 0-1.4.73-2.08.99-2.36.26-.28.57-.35.76-.35h.55c.18 0 .42-.07.65.5.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.19-.15.31-.3.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12.99 2.06 1.3 2.35 1.45.29.15.46.13.63-.08.17-.21.72-.83.91-1.12.19-.29.38-.24.63-.14.26.1 1.65.78 1.93.92.29.14.48.21.55.33.07.12.07.68-.17 1.36z"/></svg>
+</a>
+
+<script>
+  // header scroll state
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // mobile menu
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => {
+    const open = mobileMenu.style.display === 'flex';
+    mobileMenu.style.display = open ? 'none' : 'flex';
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.style.display = 'none'));
+
+  // reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => revealObserver.observe(el));
+
+  // BARBELL LOADING STAT STRIP
+  const barbell = document.getElementById('barbell');
+  const barStats = barbell.querySelectorAll('.bar-stat');
+  let barLoaded = false;
+
+  function animateCount(el, target, decimals, suffix) {
+    const duration = 1400;
+    const start = performance.now();
+    function tick(now) {
+      const p = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const val = target * eased;
+      el.textContent = (decimals ? val.toFixed(decimals) : Math.round(val)) + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  const barObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !barLoaded) {
+        barLoaded = true;
+        barStats.forEach((stat, i) => {
+          setTimeout(() => {
+            stat.classList.add('plate-in');
+            const target = parseFloat(stat.dataset.target);
+            const decimals = stat.dataset.decimal ? parseInt(stat.dataset.decimal) : 0;
+            const suffix = stat.dataset.suffix || '';
+            animateCount(stat.querySelector('.count'), target, decimals, suffix);
+          }, i * 220);
+        });
+      }
+    });
+  }, { threshold: 0.4 });
+  barObserver.observe(barbell);
+
+  // gallery filter
+  const filterTabs = document.querySelectorAll('.filter-tab');
+  const galleryItems = document.querySelectorAll('.gallery-item');
+  filterTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      filterTabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const f = tab.dataset.filter;
+      galleryItems.forEach(item => {
+        item.classList.toggle('hidden', f !== 'all' && item.dataset.cat !== f);
+      });
+    });
+  });
+
+  // testimonial slider
+  const slides = document.querySelectorAll('.testi-slide');
+  const dots = document.querySelectorAll('.testi-dot');
+  let testiIndex = 0;
+  function showSlide(i) {
+    slides.forEach((s, idx) => s.classList.toggle('active', idx === i));
+    dots.forEach((d, idx) => d.classList.toggle('active', idx === i));
+    testiIndex = i;
+  }
+  dots.forEach(d => d.addEventListener('click', () => showSlide(parseInt(d.dataset.i))));
+  setInterval(() => showSlide((testiIndex + 1) % slides.length), 5500);
+
+  // contact form (client-side demo)
+  // contact form (connected to MongoDB backend)
+const form = document.getElementById('contactForm');
+const success = document.getElementById('formSuccess');
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const formData = {
+    fname: document.getElementById('fname').value,
+    fphone: document.getElementById('fphone').value,
+    fplan: document.getElementById('fplan').value,
+    fmsg: document.getElementById('fmsg').value
+  };
+
+  try {
+    const response = await fetch('/api/contact', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(formData)
+    });
+
+    const data = await response.json();
+
+    if (data.success) {
+      form.style.display = 'none';
+      success.classList.add('show');
+    } else {
+      alert(data.message || 'Something went wrong. Please try again.');
+    }
+  } catch (err) {
+    console.error('Submission error:', err);
+    alert('Failed to send request. Make sure the server is running.');
+  }
+});
+</script>
+</body>
+</html>
